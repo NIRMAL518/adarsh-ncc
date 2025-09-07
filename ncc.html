@@ -1,0 +1,242 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background-color: #FFFFF0; /* Ivory background */
+      color: #222;
+    }
+
+    /* Header with background photo */
+    header {
+      text-align: center;
+      padding: 60px 20px;
+      background: url("bg1.jpg") no-repeat center center/cover; /* Replace with your image */
+      color: white;
+      position: relative;
+      animation: fadeBg 2.5s ease-in forwards; /* smooth fade-in */
+    }
+
+    /* Overlay to make text readable */
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 43, 92, 0.6); /* semi-transparent navy overlay */
+      z-index: 0;
+    }
+
+    header h1 {
+      margin: 10px 0 5px;
+      font-size: 2.8rem;
+      font-weight: bold;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Smooth fade-in background */
+    @keyframes fadeBg {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .profile {
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .profile img {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 6px solid #002b5c;
+      box-shadow: 0 0 20px #002b5c, 0 0 40px #ffcc00;
+      animation: glowZoom 3s ease-in-out infinite alternate;
+    }
+
+    /* Glow + Zoom animation */
+    @keyframes glowZoom {
+      from {
+        transform: scale(1);
+        box-shadow: 0 0 15px #002b5c, 0 0 30px #ffcc00;
+      }
+      to {
+        transform: scale(1.08);
+        box-shadow: 0 0 35px #002b5c, 0 0 70px #ffcc00;
+      }
+    }
+
+    section {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.2);
+    }
+
+    /* Headings Animation */
+    section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      border-left: 6px solid #e63946;
+      padding-left: 10px;
+      color: #002b5c;
+      opacity: 0;
+      transform: translateX(-120%);
+      animation: slideIn 2.5s ease forwards;
+    }
+
+    section:nth-of-type(1) h2 { animation-delay: 0.5s; }
+    section:nth-of-type(2) h2 { animation-delay: 3s; }
+    section:nth-of-type(3) h2 { animation-delay: 5.5s; }
+    section:nth-of-type(4) h2 { animation-delay: 8s; }
+
+    @keyframes slideIn {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Content Animation */
+    section p, section ul {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 2s ease forwards;
+    }
+
+    section:nth-of-type(1) p { animation-delay: 2.5s; }
+    section:nth-of-type(2) ul { animation-delay: 5s; }
+    section:nth-of-type(3) ul { animation-delay: 7.5s; }
+    section:nth-of-type(4) p  { animation-delay: 10s; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    ul {
+      list-style-type: square;
+      padding-left: 25px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 15px;
+      background: #002b5c;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    /* --- New Layout for Sections with Photo --- */
+    .with-image {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .with-image .text {
+      flex: 2;
+    }
+
+    .with-image .image {
+      flex: 1;
+      text-align: right;
+    }
+
+    .with-image .image img {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      animation: fadeUp 2s ease forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1><strong>Adarsh Kumar Routray</strong></h1>
+  </header>
+
+  <!-- Photo -->
+  <div class="profile">
+    <img src="adn.jpg" alt="My Photo">
+  </div>
+
+  <!-- About Me -->
+  <section>
+    <h2>About Me</h2>
+    <p>
+     Hello! My name is <b>Adarsh Kumar Routray</b>. I'm currently pursuing my Bachelor of Technology in Electrical Engineering at Veer Surendra Sai University of Technology, Burla, Odisha.  
+     I have a strong interest in power systems, machines, and emerging technologies in the field of electrical engineering.  
+     I am passionate about continuously expanding my technical knowledge while also developing skills in teamwork, communication, and project execution.  
+     My long-term goal is to contribute to innovative solutions in the electrical and energy sector.  
+    </p>
+  </section>
+
+  <!-- Achievements with Image -->
+  <section class="with-image">
+    <div class="text">
+      <h2>Achievements</h2>
+      <ul>
+        <li>Participated in competitions and secured prizes.</li>
+        <li>Contributed to cultural and sports events actively.</li>
+        <li>Actively involved in clubs and societies.</li>
+        <li>Every achievement reflects consistency and willingness to learn.</li>
+      </ul>
+    </div>
+    <div class="image">
+      <img src="adnx.jpg" alt="Achievements Photo">
+    </div>
+  </section>
+
+  <!-- Hobbies -->
+  <section>
+    <h2>Hobbies</h2>
+    <ul>
+      <li>Running and playing outdoor games</li>
+      <li>Swimming, Football, Kabaddi, Badminton, Volleyball</li>
+      <li>Exploring global affairs and international relations</li>
+    </ul>
+  </section>
+
+  <!-- Goals with Image -->
+  <section class="with-image">
+    <div class="text">
+      <h2>Goals</h2>
+      <p>
+        As a sports enthusiast, my ultimate goal is to represent my country at the highest level of competition.  
+        Every training session, every sacrifice, and every challenge faced is driven by the dream of wearing the national jersey with pride.  
+        Beyond personal success, I strive to bring honor and glory to my nation, inspiring millions through hard work, dedication, and discipline.  
+      </p>
+    </div>
+    <div class="image">
+      <img src="adnz.jpeg" alt="Goals Photo">
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 My Profile | Designed by [Nirmal]
+  </footer>
+
+</body>
+</html>
